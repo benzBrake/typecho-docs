@@ -14,7 +14,7 @@
 | 文件名         | 作用                                         | 必须 |
 | :------------- | :------------------------------------------- | :--- |
 | style.css      | 主题样式文件                                 | 否   |
-| screenshot.png | 主题缩略图,图片后缀支持 jpg,png,gif,bmp,jpeg | 否   |
+| screenshot.png | 主题缩略图,图片后缀支持 jpg,png,gif,bmp,jpeg,webp,avif | 否   |
 | index.php      | 首页以及说明文件                             | 是   |
 | 404.php        | 404 页面文件                                 | 否   |
 | archive.php    | 通用（分类、搜索、标签、作者）页面文件       | 否   |

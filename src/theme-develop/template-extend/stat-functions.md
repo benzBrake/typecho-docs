@@ -3,7 +3,7 @@
 ## 一些例子
 
 ```php
-<?php Typecho_Widget::widget('Widget_Stat')->to($stat); ?>
+<?php \Widget\Stat::alloc()->to($stat); ?>
 文章总数：<?php $stat->publishedPostsNum() ?>篇
 分类总数：<?php $stat->categoriesNum() ?>个
 评论总数：<?php $stat->publishedCommentsNum() ?>条
@@ -48,15 +48,15 @@
 
 ```php
 <?php
-class XStat extends Widget_Stat {
+class XStat extends \Widget\Stat {
     /**
      * 建站天数（可能不准确，因为有的人把第一篇文章删掉了)
      *
      * @return int
      */
-    public static function ___sitePublishedDaysNum(): int
+    protected function ___sitePublishedDaysNum(): int
     {
-        $db = Typecho_Db::get();
+        $db = \Typecho\Db::get();
         $count = $db->fetchRow($db->select('MIN(created) as created')->from('table.contents'));
         $diff = time() - $count['created'];
         return intval($diff / 86400);
@@ -67,7 +67,7 @@ class XStat extends Widget_Stat {
 调用方式
 
 ```php
-<?php Typecho_Widget::widget('XStat')->to($stat); ?>
-<?php _t("建站天数：%s天", $stat->sitePublishedDaysNum); ?>
+<?php XStat::alloc()->to($stat); ?>
+<?php _e("建站天数：%s天", $stat->sitePublishedDaysNum); ?>
 ```
 

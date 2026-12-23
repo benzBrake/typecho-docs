@@ -4,7 +4,7 @@
 ```html
 <meta name="description" content="Just So So ..." />
 <meta name="keywords" content="typecho,php,blog" />
-<meta name="generator" content="Typecho 0.8/10.8.15" />
+<meta name="generator" content="Typecho 1.2.1" />
 <meta name="template" content="default" />
 <link rel="pingback" href=".../action/xmlrpc" />
 <link rel="EditURI" type="application/rsd+xml" title="RSD" href=".../action/xmlrpc?rsd" />

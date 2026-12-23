@@ -41,11 +41,13 @@
 
 ## 插件启动后报错 Database Error？
 
-`typecho`要求插件文件夹名字与插件类名一直，一般这个报错就是文件名不对，可以看插件作者的安装说明，如果没有说明也可以打开插件文件夹下的`Plugin.php`文件，然后截图圈出部分就是正确的插件文件夹名字。
+`typecho`要求插件文件夹名字与插件主类对应，一般这个报错就是文件夹名有误，可以看插件作者的安装说明，如果没有说明也可以打开插件文件夹下的`Plugin.php`文件，然后截图圈出部分就是正确的插件文件夹名字。
+
+新版插件（1.2 起）的 `Plugin.php` 里，`namespace TypechoPlugin\XXX;` 的 `XXX` 就是插件文件夹名字，主类名固定为 `Plugin`。
 
 ![新版Typecho查找插件目录名称](images/question_2.png)
 
-如果没有`namespace`这一行，那说明插件时用 1.1 的标准开发的，可以参照这张图片
+如果没有`namespace`这一行，说明插件是按 1.1 的标准开发的，此时主类名 `XXX_Plugin` 里的 `XXX` 就是插件文件夹名字，可以参照这张图片
 
 ![旧版Typecho查找插件目录名称](images/question_3.png)
 

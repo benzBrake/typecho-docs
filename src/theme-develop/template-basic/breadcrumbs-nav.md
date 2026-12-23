@@ -17,13 +17,13 @@
 实际上 title 中的内容可以直接移植到我们的面包屑中，在看下面的代码之前，也许你需要先温习[神奇的is语法](is-syntax.md)
 ```php
 <div class="crumbs_patch">
-    <a href="<?php $this->options->siteUrl(); ?>">Home</a> &raquo;</li>
+    <a href="<?php $this->options->siteUrl(); ?>">Home</a> &raquo;
     <?php if ($this->is('index')): ?><!-- 页面为首页时 -->
         Latest Post
     <?php elseif ($this->is('post')): ?><!-- 页面为文章单页时 -->
         <?php $this->category(); ?> &raquo; <?php $this->title() ?>
     <?php else: ?><!-- 页面为其他页时 -->
-        <?php $this->archiveTitle(' &raquo; ','',''); ?>
+        <?php $this->archiveTitle(null, ' &raquo; ', ''); ?>
     <?php endif; ?>
 </div>
 ```

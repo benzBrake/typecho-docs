@@ -121,12 +121,12 @@ function themeConfig($form)
 function themeConfig($form)
 {
     // ...
-	echo `<p>xxxx</p>` // [!code ++]
+	echo '<p>xxxx</p>'; // [!code ++]
     // ...
 }
 ```
 
-但是这会导致前端也有可能会意外输出这部分HTML，所以可以判断是不是在后台：
+`themeConfig` 在切换外观和打开主题设置页时被调用，这两处都在后台。为保险起见，输出前可以先判断当前是否处于后台：
 
 ```php
 <?php
@@ -134,10 +134,10 @@ function themeConfig($form)
 {
     // ...
     // 增加判定在后台的逻辑 // [!code ++]
-    $request = \Typecho\Request::getInstance(); // [!code ++]
-    $requestUri = parse_url($request->getRequestUrl())['path']; // [!code ++]
-    if (strpos($requestUri, 'admin/') !== false) { // [!code ++]
-		echo `<p>xxxx</p>`
+    // 后台入口 admin/common.php 会定义 __TYPECHO_ADMIN__ // [!code ++]
+    if (defined('__TYPECHO_ADMIN__')) { // [!code ++]
+        // 以下内容只在后台输出 // [!code ++]
+		echo '<p>xxxx</p>';
     }  // [!code ++]
     // ...
 }
@@ -154,7 +154,7 @@ function themeConfig($form) {
     $db = \Typecho\Db::get();
     $notice = \Widget\Notice::alloc();
     $request = \Typecho\Request::getInstance();
-    $response = \Typecho\Response::getInstance();
+    $response = new \Typecho\Widget\Response(\Typecho\Request::getInstance(), \Typecho\Response::getInstance());
     $theme = Helper::options()->theme;
     // 查询主题数据
     $themeDataRow = $db->fetchRow($db->select()->from('table.options')->where('name = ?', "theme:{$theme}"));

@@ -6,10 +6,10 @@
 
 ```php
 /**
- * 这是typecho系统的一套默认皮肤。你可以在<a href="http://typecho.org">typecho的官方网站</a>获得更多关于此皮肤的信息
- * @package Typecho Default Theme
- * @author typecho
- * @version 1.0.0
+ * Default theme for Typecho
+ * @package Typecho Replica Theme
+ * @author Typecho Team
+ * @version 1.2
  * @link http://typecho.org
  */
 ```

@@ -20,7 +20,7 @@
 
 4. **wrapTag**外层包裹标签名，默认**ol**，**wrapClass**外层包裹类名，**itemTag**内层标签名， 默认**li**，**textTag**直接输出文字的标签名，**currentClass**当前聚焦类名，**prevClass**上一页类名,**nextClass**下一页类名。
 
-5，**itemClass**可以给其他页码的标签带上class。【注：第5条为补充内容，例子中没有提到】
+5. 以上键名来自分页器 `Box` 的默认值（源码 `var/Typecho/Widget/Helper/PageNavigator/Box.php`），传入其他键名会被忽略。
 
 ### 页码
 

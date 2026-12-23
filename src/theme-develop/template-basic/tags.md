@@ -31,7 +31,7 @@
 比如给含有**永久VIP**标签的文章输出**永久VIP免费提示**
 
 ```php
-<?php if(in_array('永久VIP', $this->tags) ): ?>
+<?php if(in_array('永久VIP', array_column($this->tags, 'name'))): ?>
 永久VIP免费
 <?php endif; ?>
 ```
@@ -51,10 +51,10 @@
 ```
 ::: tip 参数说明
 
-- sort：排序方式为 mid；
-- ignoreZeroCount：忽略文章数为 0 的；
-- desc：是否降序输出；
-- limit：输出数目。
+- sort：排序字段，默认 `count`，可选 `mid`；
+- ignoreZeroCount：忽略文章数为 0 的标签，默认 `false`；
+- desc：是否降序输出，默认 `true`；
+- limit：输出数目，默认 `0` 表示全部。
 
 :::
 

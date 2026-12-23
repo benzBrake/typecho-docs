@@ -27,7 +27,7 @@
 
 ```php
 function themeFields($layout) {
-    $say = new \Typecho\Widget\Helper\Form\Element\Text('say', NULL, NULL, _t('留言'), _t('输入想说的话)'));
+    $say = new \Typecho\Widget\Helper\Form\Element\Text('say', NULL, NULL, _t('留言'), _t('输入想说的话'));
     $layout->addItem($say);
 }
 ```
@@ -36,23 +36,25 @@ function themeFields($layout) {
 
 ### 只在文章编辑页提示
 
+把函数名换成 `themePostFields`，它只在文章编辑页被调用：
+
 ```php
-if($_SERVER['SCRIPT_NAME']=="/admin/write-post.php"){
-    function themeFields($layout) {
-        $say = new \Typecho\Widget\Helper\Form\Element\Text('say', NULL, NULL, _t('留言'), _t('输入想说的话)'));
-        $layout->addItem($say);
-    }
+function themePostFields($layout) {
+    $say = new \Typecho\Widget\Helper\Form\Element\Text('say', NULL, NULL, _t('留言'), _t('输入想说的话'));
+    $layout->addItem($say);
 }
 ```
 
 ### 只在独立页面编辑页显示
 
+把函数名换成 `themePageFields`，它只在独立页面编辑页被调用：
+
 ```php
-if($_SERVER['SCRIPT_NAME']=="/admin/write-page.php"){
-    function themeFields($layout) {
-        $say = new \Typecho\Widget\Helper\Form\Element\Text('say', NULL, NULL, _t('留言'), _t('输入想说的话)'));
-        $layout->addItem($say);
-    }
+function themePageFields($layout) {
+    $say = new \Typecho\Widget\Helper\Form\Element\Text('say', NULL, NULL, _t('留言'), _t('输入想说的话'));
+    $layout->addItem($say);
 }
 ```
+
+`themeFields` 对文章和页面都生效；两者都定义时，编辑页会先后调用 `themeFields` 和对应类型的函数。
 

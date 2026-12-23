@@ -4,10 +4,10 @@
 
 ## 必备条件 ⚠️
 
-1. [PHP 7.2](http://www.php.net/)以上
-2. [MySQL](http://mysql.com/)、[PostgreSQL](http://www.postgresql.org/) 或 [SQLite](http://sqlite.org/) 任意一种数据库支持，并在 PHP 中安装了相关扩展
-3. cURL 或者 Socket 扩展支持
-4. mbstring 或者 iconv 扩展支持
+1. [PHP 7.2](http://www.php.net/) 以上
+2. [MySQL](http://mysql.com/)（5.5.3 以上）、[PostgreSQL](http://www.postgresql.org/)（9.1 以上）或 [SQLite](http://sqlite.org/)（3.7.11 以上）任意一种数据库支持，并在 PHP 中安装了相关扩展
+3. `mbstring`、`json`、`Reflection` 扩展（安装程序会检查）
+4. cURL 扩展（Pingback、XML-RPC 等远程请求使用）
 
 安装 Typecho 的过程和大多数博客程序没有什么不同，整个安装过程只需要你根据安装向导依次完成即可。安装中若遇到问题，可以随时到 Typecho 的[社区](http://forum.typecho.org/)寻求帮助
 
@@ -22,7 +22,7 @@
 /install/
 /usr/
 /var/
-/license.txt
+/LICENSE.txt
 /index.php
 /install.php
 ```

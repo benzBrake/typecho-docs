@@ -7,7 +7,7 @@
 ```php
 function get_theme_version()
 {
-     $info = Typecho_Plugin::parseInfo(__DIR__ . '/index.php');
+     $info = \Typecho\Plugin::parseInfo(__DIR__ . '/index.php');
      return $info['version'];
 }
 ```
@@ -19,7 +19,7 @@ function get_theme_version()
 ```php
 function themeInit($archive) {
     ... // 其他语句
-	if ($archive->is('index') || $archive->is('content')) {
+	if ($archive->is('index') || $archive->is('single')) {
     	$archive->content = replace_text($archive->content);
     }
     ... // 其他语句
@@ -48,7 +48,7 @@ function themeInit($archive) {
             $db->query('ALTER TABLE `' . $_prefix . 'contents` ADD `views` INT DEFAULT 0;');
         }
     } catch (Exception $e) {}
-	if ($archive->is('content')) {
+	if ($archive->is('single')) {
         increase_views($archive);
     }
     ... // 其他语句
@@ -61,7 +61,7 @@ function increase_views($archive) {
     $cookie = trim(\Typecho\Cookie::get('__typecho_views') ?? "", " \t\n\r\0\x0B,");
     $viewedIds = !empty($cookie) ? explode(',', $cookie) : [];
     $cid = $archive->cid;
-    if (!in_array($cid, $cookie)) {
+    if (!in_array($cid, $viewedIds)) {
         $db = \Typecho\Db::get();
         $db->query($db->update('table.contents')
             ->expression('views', 'views + 1')
@@ -81,6 +81,7 @@ function get_views() {
         throw new \InvalidArgumentException(_t("Parameter#1 \$archive cannot be null"));
     }
     $archive = array_shift($args);
+    $db = \Typecho\Db::get();
     $row = $db->fetchRow($db->select('views')->from('table.contents')->where('cid = ?', $archive->cid));
     $num = (isset($row) && isset($row['views']))  ? $row['views'] : 0;
     if (empty($args)) {
@@ -105,7 +106,7 @@ function get_views() {
 ```php
 function themeInit($archive) {
     ... // 其他语句
-	if ($archive->is('content')) {
+	if ($archive->is('single')) {
         increase_views($archive);
     }
     ... // 其他语句
@@ -118,7 +119,7 @@ function increase_views($archive) {
     $cookie = trim(\Typecho\Cookie::get('__typecho_views') ?? "", " \t\n\r\0\x0B,");
     $viewedIds = !empty($cookie) ? explode(',', $cookie) : [];
     $cid = $archive->cid;
-    if (!in_array($cid, $cookie)) {
+    if (!in_array($cid, $viewedIds)) {
         if (!isset($archive->fields->views)) {
         	$archive->setField('views', 'int', 1, $cid);
         } else {
@@ -153,7 +154,7 @@ function get_views() {
 
 ```php
 function isNewPost($archive){
-	$now = new \Typecho\Date(T\Typecho\Date::time());
+    $now = new \Typecho\Date(\Typecho\Date::time());
 	return $now->timeStamp - $archive->date->timeStamp < 24*60*60 ? true : false;
 }
 ```
@@ -183,12 +184,12 @@ function isNewPost($archive){
  * @param string $template 转换模板
  * @return mixed
  */
-public static function thumbs($archive, int $quantity = 3, bool $return = false, bool $parse = false, string $template = '<img alt="" src="%s" />')
+function thumbs($archive, int $quantity = 3, bool $return = false, bool $parse = false, string $template = '<img alt="" src="%s" />')
 {
     $thumbs = [];
 
     // 首先使用自定义字段 thumb
-    if (self::fieldExists($archive, 'thumb') && $quantity > 0) {
+    if (isset($archive->fields->thumb) && $quantity > 0) {
         $f_thumb = $archive->fields->thumb;
         if (!in_array($f_thumb, $thumbs)) {
             $fieldThumbs = explode("\n", $f_thumb);
@@ -209,11 +210,9 @@ public static function thumbs($archive, int $quantity = 3, bool $return = false,
         }
         $match = '';
         // 2021.09.07 修复下标 src 不存在
-        if (XCore::configStr('XLazyLoad', 'on') === 'on') {
-            preg_match('/data-src="(?<src>.*?)"/i', $value, $dataSrcMatch);
-            if (array_key_exists('src', $dataSrcMatch)) {
-                $match = $dataSrcMatch['src'];
-            }
+        // 懒加载的图片优先取 data-src
+        if (preg_match('/data-src="(?<src>.*?)"/i', $value, $dataSrcMatch)) {
+            $match = $dataSrcMatch['src'];
         }
 
         if (empty($match)) {

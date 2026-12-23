@@ -23,6 +23,7 @@ export default defineConfig({
       { text: "插件开发", link: "/plugin-develop/plugin-quickstart", activeMatch: "/plugin-develop.*" },
       { text: "捐赠支持", link: "/donate", activeMatch: "/donate" },
       { text: "开发文档大全", link: "https://www.kfwddq.com" },
+      { text: "1.2.1", items: [{ text: "1.2.1（当前）", link: "/" }] },
     ],
 
     sidebar: {
@@ -79,6 +80,9 @@ export default defineConfig({
             }, {
               text: 'comments.php',
               link: 'template-quickstart/comments_php'
+            }, {
+              text: 'functions.php',
+              link: 'template-quickstart/functions_php'
             }
           ]
         }, {

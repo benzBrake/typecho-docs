@@ -48,7 +48,7 @@
             $commentClass .= ' comment-by-user';  //如果是评论作者的添加 .comment-by-user 样式
         }
     } 
-    $commentLevelClass = $comments->_levels > 0 ? ' comment-child' : ' comment-parent';  //评论层数大于0为子级，否则是父级
+    $commentLevelClass = $comments->levels > 0 ? ' comment-child' : ' comment-parent';  //评论层数大于0为子级，否则是父级
 ?>
 
 /* 自定义评论的代码结构 */
@@ -79,7 +79,7 @@
 替换后：
 ```php
 <li id="li-<?php $comments->theId(); ?>" class="comment-body<?php 
-if ($comments->_levels > 0) {
+if ($comments->levels > 0) {
     echo ' comment-child';
     $comments->levelsAlt(' comment-level-odd', ' comment-level-even');
 } else {
@@ -102,7 +102,7 @@ echo $commentClass;
 ```php
 <?php if ($comments->children) { ?> //是否嵌套评论判断开始
 <div class="comment-children">
-    <?php $comments->threadedComments($options); ?> //嵌套评论所有内容
+    <?php $comments->threadedComments(); ?> //嵌套评论所有内容
 </div>
 <?php } ?> //是否嵌套评论判断结束
 ```
@@ -157,7 +157,7 @@ echo $commentClass;
     </div>
 <?php if ($comments->children) { ?>
     <div class="comment-children">
-        <?php $comments->threadedComments($options); ?>
+        <?php $comments->threadedComments(); ?>
     </div>
 <?php } ?>
 </li>
@@ -169,5 +169,5 @@ echo $commentClass;
 ```
 首次评论审核提示，在自定义评论代码的适当地方添加以下语句，否则将看不到审核提示语句。
 ```php
-<?php if ('waiting' == $comments->status) { ?><span class="text-muted">您的评论需管理员审核后才能显示
+<?php if ('waiting' == $comments->status) { ?><span class="text-muted">您的评论需管理员审核后才能显示</span><?php } ?>
 ```

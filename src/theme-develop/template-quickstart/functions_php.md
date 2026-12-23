@@ -91,7 +91,7 @@ $form->addInput($sidebarBlock->multiMode()); // 添加选项到表单
 ### 多行输入框
 顾名思义，可以输入多行文本的输入框
 ```php
-$header_html = new \Typecho\Widget\Helper\Form\Element\Text(
+$header_html = new \Typecho\Widget\Helper\Form\Element\Textarea(
     'header_html',
     null,
     null,
