@@ -107,8 +107,8 @@ function get_views() {
 function themeInit($archive) {
     ... // 其他语句
 	if ($archive->is('single')) {
-        increase_views($archive);
-    }
+		increase_views($archive);
+	}
     ... // 其他语句
 }
 
@@ -120,11 +120,31 @@ function increase_views($archive) {
     $viewedIds = !empty($cookie) ? explode(',', $cookie) : [];
     $cid = $archive->cid;
     if (!in_array($cid, $viewedIds)) {
-        if (!isset($archive->fields->views)) {
-        	$archive->setField('views', 'int', 1, $cid);
+        $db = \Typecho\Db::get();
+        $exists = $db->fetchRow($db->select('type')->from('table.fields')
+            ->where('cid = ? AND name = ?', $cid, 'views'));
+
+        if (empty($exists)) {
+            $db->query($db->insert('table.fields')->rows([
+                'cid'         => $cid,
+                'name'        => 'views',
+                'type'        => 'int',
+                'str_value'   => null,
+                'int_value'   => 1,
+                'float_value' => 0
+            ]));
         } else {
-            $archive->setField('views', 'int', intval($archive->fields->views) + 1, $cid);
+            $rows = ['str_value' => null, 'float_value' => null];
+            if ('int' != $exists['type']) {
+                $rows['type'] = 'int';
+            }
+
+            $db->query($db->update('table.fields')
+                ->rows($rows)
+                ->expression('int_value', 'int_value + 1')
+                ->where('cid = ? AND name = ?', $cid, 'views'));
         }
+
         $viewedIds[] = $cid;
         $cookie = implode(',', $viewedIds);
         \Typecho\Cookie::set('__typecho_views', $cookie);
@@ -147,6 +167,8 @@ function get_views() {
     return sprintf(array_key_exists($num, $args) ? $args[$num] : array_pop($args), $num);
 }
 ```
+
+自定义字段存放在 `fields` 表，整数型字段的值在 `int_value` 列。很多 1.2 主题用 `$archive->setField()`、`$archive->incrIntField()` 来更新它；从 1.3 起，这两个方法只保留在文章和页面的编辑组件（`Widget\Contents\Post\Edit`、`Widget\Contents\Page\Edit`）上，前台拿到的 `Widget\Archive` 已经没有它们，所以这里直接操作数据表，逻辑与核心的 `incrIntField()` 一致。
 
 ## 显示新帖子图标
 
@@ -243,9 +265,10 @@ function thumbs($archive, int $quantity = 3, bool $return = false, bool $parse =
         if ($quantity <= 0) {
             break;
         }
-        if (isset($attachments->isImage) && $attachments->isImage == 1) {
-            if (!in_array($attachments->url, $thumbs)) {
-                $thumbs[] = $attachments->url;
+        // 附件的名称、路径、是否图片等信息在 attachment 属性上
+        if ($attachments->attachment && $attachments->attachment->isImage) {
+            if (!in_array($attachments->attachment->url, $thumbs)) {
+                $thumbs[] = $attachments->attachment->url;
                 $quantity -= 1;
             }
         }

@@ -47,7 +47,47 @@ class Plugin implements PluginInterface
 
 ::: tip 注册时机
 推荐把注册语句写在 `activate()` 里。启用插件时，这些注册关系会保存进数据库，之后每次请求直接读取；修改了注册语句后，需要重新启用插件才会生效。
+
+主题也可以注册钩子：写在 `functions.php` 顶层的注册语句每次前台请求都会执行，只在当前请求内生效，无需启用插件。
+
+```php
+<?php
+// 主题 functions.php：接管头部的输出项
+\Typecho\Plugin::factory('Widget\Archive')->headerOptions = 'myHeaderOptions';
+
+function myHeaderOptions($allows, $archive)
+{
+    $allows['generator'] = ''; // 去掉版本号输出
+    return $allows;
+}
+```
 :::
+
+## 触发自己的钩子
+
+插件或主题也可以提供钩子给别的插件用。1.3 把触发方式分成了两个明确的方法：
+
+```php
+// 通知型：执行挂在这个钩子上的全部回调，参数原样传给回调，返回最后一个回调的返回值
+$result = \Typecho\Plugin::factory('MyPlugin')->call('beforeOutput', $data);
+
+// 过滤型：$data 依次交给每个回调处理，每个回调都要返回新值，得到最终结果
+$data = \Typecho\Plugin::factory('MyPlugin')->filter('beforeOutput', $data, $extraArg);
+```
+
+- `call('钩子名', ...参数)`：回调按传入的顺序接收参数。
+- `filter('钩子名', $value, ...其余参数)`：回调按「被过滤的值、其余参数、被过滤的值」的顺序接收参数，首参和末位参数是同一个值，必须返回新值。
+- 配合 `trigger()` 可以得知有没有插件接管：
+
+```php
+$plugged = false;
+$result = \Typecho\Plugin::factory('MyPlugin')->trigger($plugged)->call('renderPage', $page);
+if (!$plugged) {
+    // 没有插件接管，走默认逻辑
+}
+```
+
+旧写法 `\Typecho\Plugin::factory('MyPlugin')->beforeOutput($data)`（魔术调用）从 1.3 起标记为弃用，现有插件仍能运行，新代码请改用上面的写法。核心里每个钩子的触发方式和参数见[Hook 参考手册](hooks-reference)，官方的说明见[使用钩子](https://docs.typecho.org/develop/plugin/hooks)。
 
 ## 动态属性扩展
 在 Typecho 中只要这个类是继承自`\Typecho\Widget`基类，它就默认具备了这个功能。
@@ -71,6 +111,8 @@ public static function charactersNum($archive) {
 ```php
 <?php echo $this->charactersNum(); ?>
 ```
+
+1.3 起，`___xxx` 回调算出来的值会缓存在当前这一行数据上，同一行里重复读取只计算一次；需要覆盖时直接给 `$this->xxx` 赋值即可。
 
 ## 动态方法扩展
 为任何 Widget 添加自定义方法，使用 call 前缀加首字母大写的方法名：

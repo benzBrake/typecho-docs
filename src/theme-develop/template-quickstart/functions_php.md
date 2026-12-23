@@ -13,7 +13,7 @@ $logoUrl = new \Typecho\Widget\Helper\Form\Element\Text(
     _t('在这里填入一个图片 URL 地址, 以在网站标题前加上一个 LOGO')
 );
 
-$form->addInput($logoUrl); // 添加选项到表单
+$form->addInput($logoUrl->addRule('url', _t('请填写一个合法的URL地址'))); // 添加选项到表单，并校验必须为网址
 ```
 
 `\Typecho\Widget\Helper\Form\Element\Text`一共有5个参数，
@@ -25,6 +25,8 @@ $form->addInput($logoUrl); // 添加选项到表单
 5. 第五个参数是选项附加描述
 
 PS：`_t()`是 Typecho 中多语言字符处理函数。
+
+`addRule('规则', '提示文字')` 给选项加一条保存时的校验，常用规则有 `required`、`url`、`email`、`isInteger` 和 1.3 新增的 `regexp`，可以连续调用叠加多条，完整列表见官方文档的[表单元素](https://docs.typecho.org/develop/reference/form-elements)。
 
 上边代码就是在模板设置处添加一个 Logo 设置，可以添加一个图片地址作为 Logo
 

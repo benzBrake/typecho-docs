@@ -51,10 +51,19 @@ $form->addInput($option_name);
 | Hidden   | 不可见input |                                 |
 | Password | 密码框      |                                 |
 | Radio    | 单选框      | 选项属性（参数2）必须为**数组** |
-| Select   | 下拉选择    | 选项属性（参数2）必须为**数组** |
+| Select   | 下拉选择    | 选项属性（参数2）必须为**数组**；1.3 起**必须传标题**（参数4），无需标题时传 `''` |
 | Submit   | 提交按钮    |                                 |
 | Text     | 单行文本框  | 选项属性（参数2）**无效**       |
-| Textarea | 多行文本框  | 选项属性（参数2）**无效**       |
+| Textarea | 多行文本框  | 选项属性（参数2）**无效**；1.3 起**必须传标题**（参数4），无需标题时传 `''` |
+| Url      | 网址输入框  | 1.3 新增，输出 `<input type="url">`；国际化域名显示时转回原文，校验仍要靠 `addRule('url', ...)` |
+| Number   | 数字输入框  | 1.3 新增，输出 `<input type="number">`，继承自 Text，只接受整数 |
+
+::: warning 1.3 的两处变化
+- `Textarea` 和 `Select` 的标题（参数4）必填：传 `null` 会报 `Typed property Typecho\Widget\Helper\Form\Element::$label must not be accessed before initialization`，整个设置页都无法打开。
+- 主题设置的存储格式从 PHP `serialize` 改成了 JSON，直接读写 `options` 表的代码要跟着改，见下文「增加主题选项备份功能」。
+
+各元素的构造参数和校验规则 `addRule()` 的完整列表见官方文档的[表单元素](https://docs.typecho.org/develop/reference/form-elements)。
+:::
 
 ## 选项示例
 
@@ -161,8 +170,8 @@ function themeConfig($form) {
     $themeData_backupRow = $db->fetchRow($db->select()->from('table.options')->where('name = ?', "theme:{$theme}_backup"));
     $themeData = empty($themeDataRow) ? null : $themeDataRow['value'];
     $themeData_backup = empty($themeData_backupRow) ? null : $themeData_backupRow['value'];
-    if (isset($request->type)) {
-        if ($request->type == 'backup') {
+    if ($request->is('type')) {
+        if ($request->get('type') == 'backup') {
             if ($db->fetchRow($db->select()->from('table.options')->where('name = ?', "theme:{$theme}_backup"))) {
                 $updateQuery = $db->update('table.options')->rows(['value' => $themeData])->where('name = ?', "theme:{$theme}_backup");
                 $db->query($updateQuery);
@@ -176,11 +185,11 @@ function themeConfig($form) {
                     $response->goBack();
                 }
             }
-        } elseif ($request->type == 'restore') {
+        } elseif ($request->get('type') == 'restore') {
             if ($themeData_backup) {
-                // 反序列化
-                $current = @unserialize($themeData);
-                $backup  = @unserialize($themeData_backup);
+                // 1.3 起主题设置以 JSON 保存
+                $current = json_decode($themeData, true);
+                $backup  = json_decode($themeData_backup, true);
 
                 // 防止异常数据
                 if (!is_array($current)) $current = [];
@@ -191,8 +200,8 @@ function themeConfig($form) {
                     $current[$key] = $val;
                 }
 
-                // 再序列化
-                $merged = serialize($current);
+                // 编码回 JSON
+                $merged = json_encode($current);
 
                 // 更新数据库
                 $updateQuery = $db->update('table.options')
@@ -207,7 +216,7 @@ function themeConfig($form) {
             }
 
             $response->goBack();
-        } elseif ($request->type == 'delete') {
+        } elseif ($request->get('type') == 'delete') {
             if ($themeData_backup) {
                 $deleteQuery = $db->delete('table.options')->where('name = ?', "theme:{$theme}_backup");
                 $db->query($deleteQuery);
@@ -221,4 +230,8 @@ function themeConfig($form) {
     // ...
 }
 ```
+
+这段代码在 1.3 下有两处调整：主题设置改为 JSON 读写；读取请求参数改用 `$request->is('type')` 和 `$request->get('type')`，`$request->type` 这类魔术属性访问从 1.3 起标记为弃用。在 1.2 下生成的备份是 PHP 序列化格式，1.3 下恢复时会被当成异常数据跳过，升级后重新备份一次即可。
+
+官方文档：[主题选项](https://docs.typecho.org/develop/theme/theme-options)。
 

@@ -29,3 +29,5 @@
 | page.php       | 独立页面文件                                 | 否   |
 | post.php       | 日志页面文件                                 | 否   |
 | sidebar.php    | 侧边栏页面文件                               | 否   |
+
+1.3 起官方默认主题去掉了 `archive.php`，分类、搜索、标签、作者等归档页由 `index.php` 输出；自己的主题保留 `archive.php` 依然有效。安装包里还多了一个官方主题 `classic-22`（基于 Pico CSS），和 `default` 放在一起。

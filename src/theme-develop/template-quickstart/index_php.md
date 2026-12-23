@@ -66,6 +66,19 @@
 
 实际上在文章数据在`$this`对象里是以数组存起来的，所以必须用循环语句遍历才可以输出所有文章。
 
+1.3 的默认主题把每篇文章的标题、作者、时间等信息封装成了 `functions.php` 里的 `postMeta()` 函数，循环体简化成了下面这样；`postMeta()` 内部就是上面对应的那几行代码。
+
+```php
+ <?php while ($this->next()): ?>
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+            <?php postMeta($this); ?>
+            <div class="post-content" itemprop="articleBody">
+                <?php $this->content(_t('阅读剩余部分')); ?>
+            </div>
+        </article>
+    <?php endwhile; ?>
+```
+
 | 代码                                                            | 解释                                                                                                                                                        |
 | :-------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `<?php if ($this->have()): ?>`                                  | 判断是否有文章                                                                                                                                              |
@@ -95,4 +108,19 @@
 
 ## 其他说明
 
-`archive.php`代码码类似`index.php`，区别就是`index.php`是显示首页的，而`archive.php`是用于显示归档页面（分类，标签，搜索，作者），如果主题中没有没有`archive.php`则会自动调用`index.php`作为归档页。
+`archive.php` 代码类似 `index.php`，区别就是 `index.php` 是显示首页的，而 `archive.php` 是用于显示归档页面（分类，标签，搜索，作者），如果主题中没有 `archive.php` 则会自动调用 `index.php` 作为归档页。
+
+1.3 起官方默认主题删除了 `archive.php`，改为在 `index.php` 里判断当前页面：首页直接输出文章列表，其他归档页先输出一行归档标题。
+
+```php
+<?php if (!$this->is('index') && !$this->is('post')): ?>
+    <h3 class="archive-title"><?php $this->archiveTitle([
+            'category' => _t('分类 %s 下的文章'),
+            'search'   => _t('包含关键字 %s 的文章'),
+            'tag'      => _t('标签 %s 下的文章'),
+            'author'   => _t('%s 发布的文章')
+        ], '', ''); ?></h3>
+<?php endif; ?>
+```
+
+以默认主题为基础改出的主题，想和新版保持一致就可以删掉 `archive.php`；保留它同样有效。

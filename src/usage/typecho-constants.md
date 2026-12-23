@@ -75,5 +75,7 @@ define('__TYPECHO_UPLOAD_DIR__', '/wp-content/uploads/');
 define('__TYPECHO_UPLOAD_URL__', 'https://xxxxx.upyun.com');
 ```
 
+上表是站点运营中最常用的几个。核心还会读取 `__TYPECHO_SITE_URL__`、`__TYPECHO_ROOT_URL__`、`__TYPECHO_REWRITE__`、`__TYPECHO_DYNAMIC_SITE_URL__` 等常量，完整说明见官方文档的[配置文件](https://docs.typecho.org/guide/operations/config-file)。
+
 
 

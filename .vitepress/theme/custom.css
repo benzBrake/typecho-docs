@@ -13,3 +13,7 @@
 .VPLink[href="https://www.kfwddq.com"]:hover {
     color: var(--vp-button-brand-hover-bg) !important;
 }
+/* 版本切换入口是导航栏的版本下拉，隐藏默认的语言菜单按钮 */
+.VPNavBarMenu .VPNavBarTranslations {
+    display: none;
+}

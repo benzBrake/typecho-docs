@@ -41,6 +41,8 @@
 
 这是 Typecho 的自有函数，会输出 HTML 头部信息；同时这个也是头部插件接口，有了它插件可以向网站头部插入 css 或者 js 代码。
 
+1.3 起 `header()` 还会输出 canonical 链接和 Open Graph / Twitter 标签，每一项都可以通过参数关闭，详见[自定义头部](../template-basic/custom-header.md)。
+
 ## 网站名称与 logo
 
 ```html
@@ -93,3 +95,5 @@ Logo 部分的讲解将会在**functions.php**章节中详细讲解。
 ```
 其中`<?php $this->options->siteUrl(); ?>`是网站地址，
 `\Widget\Contents\Page\Rows::alloc()`是获取所有页面，然后下面的 while 循环是循环输出独立页面的，其中`<?php $pages->permalink(); ?>`是独立页面的超链接，`<?php $pages->title(); ?>`是独立页面的标题。
+
+1.3 起独立页面可以设置父页面，这个列表按树形顺序输出（父页面在前，它的子页面紧随其后），每一项带有 `levels` 表示层级，从 0 开始。

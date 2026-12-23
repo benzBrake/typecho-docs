@@ -39,6 +39,7 @@
 | 获取当前文章显示的评论数目   | `currentWaitingCommentsNum`   |
 | 获取当前文章显示的评论数目   | `currentSpamCommentsNum`      |
 | 获取分类数目                 | `categoriesNum`               |
+| 获取标签数目                 | `tagsNum`                     |
 
 该统计函数来自源码`var/Widget/Stat.php`中
 

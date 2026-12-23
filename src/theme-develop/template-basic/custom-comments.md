@@ -108,7 +108,7 @@ echo $commentClass;
 ```
 ## 五、相关方法及说明
 ```
-<?php $comments->gravatar('40', ''); ?> //头像，有两个参数，大小、默认头像？
+<?php $comments->gravatar('40', ''); ?> //头像，参数依次是大小、默认头像、是否输出高清（1.3 新增的第三个参数，传 true 时附带 2 倍、3 倍尺寸的 srcset）
 <?php $comments->author(); ?> //评论作者
 <?php $comments->permalink(); ?> //当前评论的连接地址
 <?php $comments->date('Y-m-d H:i'); ?>//评论时间，可在括号里设置格式
@@ -169,5 +169,11 @@ echo $commentClass;
 ```
 首次评论审核提示，在自定义评论代码的适当地方添加以下语句，否则将看不到审核提示语句。
 ```php
-<?php if ('waiting' == $comments->status) { ?><span class="text-muted">您的评论需管理员审核后才能显示</span><?php } ?>
+<?php if ('approved' !== $comments->status) { ?><span class="text-muted">您的评论需管理员审核后才能显示</span><?php } ?>
+```
+
+判断条件建议和核心保持一致，用 `'approved' !== $comments->status`：1.3 的内置评论模板就是这样写的，待审核和标记为垃圾的评论都会带出这句提示。另外，使用内置 `listComments()` 时可以传 `avatarHighRes` 开启高清头像：
+
+```php
+<?php $comments->listComments(['avatarHighRes' => true]); ?>
 ```

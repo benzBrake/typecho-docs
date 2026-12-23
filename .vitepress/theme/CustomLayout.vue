@@ -1,7 +1,19 @@
 <script setup>
+import { computed } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import { withBase } from 'vitepress'
+import { useRoute, withBase } from 'vitepress'
 const { Layout } = DefaultTheme
+
+/** 文档当前对应的 Typecho 版本 */
+const LATEST_VERSION = '1.3.1'
+
+/** 旧版本文档的访问路径前缀 */
+const OLD_VERSION_PREFIX = '/1.2.1/'
+
+const route = useRoute()
+const docVersion = computed(() =>
+  route.path.startsWith(OLD_VERSION_PREFIX) ? '1.2.1' : LATEST_VERSION
+)
 </script>
 <style scoped>
 .mb-4 {
@@ -35,7 +47,7 @@ const { Layout } = DefaultTheme
     <template #doc-before>
       <div class="tip custom-block mb-4">
         <p class="custom-block-title">TIP</p>
-        <p>本文档适配 Typecho 版本为：<strong>1.2.1</strong></p>
+        <p>本文档适配 Typecho 版本为：<strong>{{ docVersion }}</strong><template v-if="docVersion === LATEST_VERSION">（基于 v1.3.1-rc 核对）</template></p>
       </div>
     </template>
     <template #doc-after>

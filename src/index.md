@@ -22,7 +22,7 @@ features:
   - title: 老旧又过时
     details: 祖宗之法不可变
   - title: 新语法
-    details: 全新兼容 Typecho 1.2+ 的新语法
+    details: 全新兼容 Typecho 1.3+ 的新语法
   - title: VitePress
     details: 使用现代的 VitePress 构建文档
 ---

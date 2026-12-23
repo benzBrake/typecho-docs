@@ -238,3 +238,5 @@ public static function render()
 *   **配置管理**：通过 `config` 方法创建后台配置表单，并通过 `Options::alloc()->plugin('HelloWorld')` 读取配置。
 
 如果想要了解更多钩子注册点(Hook)，请查阅[Hook 基础使用](hooks-usage)
+
+这个示例在 1.3.1 下可以直接运行。已有插件从 1.2 迁移到 1.3 时需要检查的地方，见[升级到 1.3](/usage/upgrade#插件需要改的地方)。
