@@ -27,19 +27,54 @@ const docVersion = computed(() =>
   justify-content: center;
   align-items: center;
 }
-.ai-list {
-  list-style: disc;
+.ai-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
 }
-.ai-list li {
-  margin-top: 0.5em;
-  padding-left: 1.25rem;
+.ai-card {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background-color: var(--vp-c-bg-soft);
+  text-decoration: none;
+  transition: border-color 0.25s, background-color 0.25s;
 }
-.ai-list li a {
-  text-decoration: underline;
+.ai-card:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-elv);
+}
+.ai-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.ai-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.ai-card-action {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--vp-c-brand-1);
 }
-.ai-list li a:hover {
-  color: var(--vp-c-brand-2);
+.ai-card-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+.ai-card-desc code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+  font-weight: 600;
 }
 </style>
 <template>
@@ -58,17 +93,22 @@ const docVersion = computed(() =>
       </div>
       <div class="mt-4">
         <p>如果你没接触过开发，建议使用 AI。下面是站长用过的 AI，都还可以:</p>
-        <ul class="ai-list">
-          <li>
-            <a href="https://www.bigmodel.cn/claude-code?ic=9BIDUPHO8M" target="_blank" rel="noreferrer">🚀 速来拼好模，智谱 GLM Coding 超值订阅，邀你一起薅羊毛！Claude Code、Cline 等 10+ 大编程工具无缝支持，“码力”全开，越拼越爽！立即开拼，享限时惊喜价！</a>
-          </li>
-          <li>
-            <a href="https://www.sophnet.com/#?code=NWIYH5" target="_blank" rel="noreferrer">使用邀请码<strong>NWIYH5</strong>注册登录 SophNet 即可获得20元免费奖励金，后续充值额外赠送5%奖励</a>
-          </li>
-          <li>
-            <a href="https://cloud.siliconflow.cn/i/YaoAd8F5" target="_blank" rel="noreferrer">SiliconFlow 邀请奖励持续进行中，2000 万 Tokens 送不停！</a>
-          </li>
-        </ul>
+        <div class="ai-cards">
+          <a class="ai-card" href="https://www.bigmodel.cn/claude-code?ic=9BIDUPHO8M" target="_blank" rel="noreferrer">
+            <div class="ai-card-head">
+              <span class="ai-card-name">🚀 智谱 GLM Coding</span>
+              <span class="ai-card-action">了解 →</span>
+            </div>
+            <p class="ai-card-desc">Claude Code、Cline 等 10+ 编程工具通用订阅，拼好模限时惊喜价</p>
+          </a>
+          <a class="ai-card" href="https://muse.ai/join" target="_blank" rel="noreferrer">
+            <div class="ai-card-head">
+              <span class="ai-card-name">🧠 Muse · 个人 AI 智能体</span>
+              <span class="ai-card-action">加入 →</span>
+            </div>
+            <p class="ai-card-desc">加入后 48 小时内通过「设置」填写邀请码 <code>4JXXFI</code>，双方各得 10 亿 Muse 词元</p>
+          </a>
+        </div>
       </div>
     </template>
   </Layout>
