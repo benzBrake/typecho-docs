@@ -11,6 +11,7 @@ import DefaultTheme from "vitepress/theme"
 import { onMounted, onUnmounted, watch, nextTick } from "vue"
 import { useRoute } from "vitepress"
 import MyLayout from "./CustomLayout.vue"
+import PageNavPlayground from "./components/PageNavPlayground.vue"
 import mediumZoom from "medium-zoom"
 import type { Zoom } from "medium-zoom"
 import "./medium-zoom.css"
@@ -20,6 +21,9 @@ import "./custom.css"
 export default {
   extends: DefaultTheme,
   Layout: MyLayout,
+  enhanceApp ({ app }) {
+    app.component("PageNavPlayground", PageNavPlayground)
+  },
   setup () {
     const route = useRoute()
     let mediumZoomInstance: Zoom | null = null

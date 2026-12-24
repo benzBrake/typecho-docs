@@ -1,14 +1,10 @@
-<style>.page-navigator { display: flex; justify-content: center; align-items: center; gap: 8px;} .page-navigator > li { list-style: none; margin: 0; padding: 0; } .page-navigator > li + li { margin-top: 0 }</style>
 # 自定义分页
 
 ### 自定义分页样式
 
-```php
-<?php $this->pageNav('«', '»', 1, '...', array('wrapTag' => 'ol', 'wrapClass' => 'page-navigator', 'itemTag' => 'li', 'textTag' => 'span', 'currentClass' => 'current', 'prevClass' => 'prev', 'nextClass' => 'next',)); ?>
-```
-渲染出来的效果是这样的
+下面的组件可以修改 `$this->pageNav(...)` 的参数，实时查看分页效果，并调整样式选项后复制生成的 CSS：
 
-<ol class="page-navigator"><li class="current"><a href="http://example.com/page/1/">1</a></li><li><a href="http://example.com/page/2/">2</a></li><li><span>...</span></li><li><a href="http://example.com/page/5/">5</a></li><li class="next"><a href="http://example.com/page/2/">»</a></li></ol>
+<PageNavPlayground />
 
 ### 由此可知
 
